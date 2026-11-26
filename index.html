@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>GlobalCashRewards - International</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+body{background:#0b0e14;color:#fff;padding-bottom:140px;overflow-x:hidden}
+#splash{position:fixed;inset:0;background:radial-gradient(circle at center,#1e1338 0%,#0b0e14 100%);display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:9999}
+.logo{width:95px;height:95px;border-radius:50%;background:linear-gradient(135deg,#6200ea,#00e676);display:flex;justify-content:center;align-items:center;font-size:40px;font-weight:800;box-shadow:0 0 30px rgba(0,230,118,.5);margin-bottom:16px}
+.topbar{position:sticky;top:0;z-index:100;background:#111520;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #232a3d}
+.bell{position:relative;font-size:22px;cursor:pointer}
+.bell b{position:absolute;top:-6px;right:-8px;background:#ff1744;color:#fff;font-size:11px;width:18px;height:18px;border-radius:50%;display:flex;justify-content:center;align-items:center}
+.banner{background:linear-gradient(90deg,#d50000,#ff6d00);padding:12px 15px;text-align:center;font-size:13px;font-weight:600}
+.container{padding:16px;max-width:480px;margin:0 auto}
+.section{display:none}.section.active{display:block}
+.card{background:linear-gradient(145deg,#161b28,#1f2638);border:1px solid #2d374e;border-radius:18px;padding:20px;text-align:center;margin-bottom:16px}
+.bal{font-size:42px;font-weight:800;color:#00e676}
+.btn{width:100%;padding:15px;border:none;border-radius:12px;font-weight:bold;font-size:16px;cursor:pointer;margin-bottom:12px}
+.btn-p{background:linear-gradient(90deg,#6200ea,#7c4dff);color:#fff}
+.btn-g{background:linear-gradient(90deg,#00c853,#00e676);color:#000}
+.box{background:#141824;padding:16px;border-radius:15px;border:1px solid #252c40;margin-bottom:16px}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #2e3750;background:#0b0e14;color:#fff;font-size:14px;margin-bottom:10px}
+label{font-size:13px;color:#94a3b8;display:block;margin-bottom:6px}
+.profile-pic{width:100px;height:100px;border-radius:50%;object-fit:cover;border:3px solid #00e676;cursor:pointer;background:#222}
+.member{display:flex;gap:12px;align-items:center;background:#141824;padding:12px;border-radius:12px;margin-bottom:10px}
+.member img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+.member small{color:#94a3b8}
+.badge{font-size:11px;padding:3px 8px;border-radius:20px;background:#00e676;color:#000;font-weight:bold}
+.hist{background:#141824;padding:12px;border-radius:10px;margin-top:10px;border-left:4px solid #ff9100;font-size:13px}
+.bottom-nav{position:fixed;bottom:66px;left:0;width:100%;height:60px;background:#111520;border-top:1px solid #232a3d;display:flex;justify-content:space-around;align-items:center;z-index:1000}
+.nav-item{flex:1;text-align:center;color:#64748b;font-size:12px;cursor:pointer}
+.nav-item.active{color:#00e676;font-weight:bold}
+.start-bar{position:fixed;bottom:0;left:0;width:100%;background:#0b0e14;padding:10px 16px;border-top:1px solid #232a3d;z-index:1001}
+.noti{position:fixed;top:60px;right:12px;width:92%;max-width:360px;background:#fff;color:#000;border-radius:14px;padding:14px;z-index:2000;display:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.noti-item{border-bottom:1px solid #eee;padding:10px 0;font-size:13px}
+</style>
+</head>
+<body>
+
+<div id="splash"><div class="logo">G$</div><div style="font-size:24px;font-weight:bold">GlobalCashRewards</div><div style="color:#00e676;font-size:13px;margin-top:6px;letter-spacing:1px">WORLDWIDE EARNING PLATFORM</div></div>
+
+<!-- TOP BAR + NOTIFICATION -->
+<div class="topbar">
+  <div><b>🌍 GlobalCashRewards</b><div style="font-size:11px;color:#94a3b8" id="top-id">ID: GCR-...</div></div>
+  <div class="bell" onclick="toggleNoti()">🔔<b id="noti-count">0</b></div>
+</div>
+
+<!-- ADMIN BANNER - তুমি Admin থেকে চেঞ্জ করবা -->
+<div class="banner" id="admin-notice">📢 Important: All international payouts are processed on the 19th of every month!</div>
+
+<div class="noti" id="noti-box">
+  <b>🔔 Notifications</b> <span style="float:right;cursor:pointer" onclick="toggleNoti()">✕</span>
+  <div id="noti-list"></div>
+  <button class="btn btn-g" style="margin-top:10px" onclick="markRead()">Mark all as read</button>
+</div>
+
+<div class="container">
+
+  <!-- HOME -->
+  <div id="tab-home" class="section active">
+    <div class="card">
+      <div style="font-size:12px;color:#94a3b8">AVAILABLE BALANCE (USD)</div>
+      <div class="bal" id="home-balance">$0.00</div>
+      <div id="welcome-user">Welcome, Global Member</div>
+    </div>
+
+    <!-- MEMBERS -->
+    <div class="box">
+      <b style="color:#00e676">👥 Members Directory</b>
+      <input id="search-member" placeholder="Search by Name / ID..." oninput="renderMembers()" style="margin-top:10px">
+      <div id="members-list"></div>
+    </div>
+
+    <!-- REFER -->
+    <div class="box" style="text-align:left">
+      <b style="color:#ff9100">🎁 Refer & Earn $5</b><br>
+      <small style="color:#cbd5e1">Invite friends, you + friend both get $5</small>
+      <div style="display:flex;gap:8px;margin-top:10px"><input id="ref-code" readonly value="GCR-ABC123"><button onclick="copyRef()" style="padding:12px;border-radius:10px;background:#00e676;border:none;font-weight:bold">Copy</button></div>
+      <div style="font-size:13px;margin-top:8px">Referral Earnings: <b style="color:#00e676" id="ref-earn">$0.00</b> | Total Referrals: <b id="ref-count">0</b></div>
+    </div>
+
+    <div class="box" style="text-align:left;font-size:13px;line-height:1.7;color:#cbd5e1">
+      <b style="color:#00e676">📌 Platform Guidelines:</b><br>
+      • Open to members worldwide (100% International)<br>
+      • Complete paid surveys to earn instant USD<br>
+      • Minimum withdrawal <b>$10.00</b><br>
+      • Payouts on <b>19th</b> every month
+    </div>
+  </div>
+
+  <!-- WITHDRAW -->
+  <div id="tab-withdraw" class="section">
+    <div class="card"><div style="font-size:12px;color:#94a3b8">WITHDRAWABLE BALANCE</div><div class="bal" id="withdraw-balance" style="font-size:32px">$0.00</div></div>
+    <div class="box">
+      <h3 style="color:#00e676;margin-bottom:12px">🌐 Global Payout Request</h3>
+      <label>Payment Method</label>
+      <select id="pay-method">
+        <option>USDT (TRC20)</option><option>USDT (BEP20)</option><option>Binance Pay (ID / Email)</option><option>PayPal</option><option>Payeer</option><option>Wise</option><option>Skrill</option><option>International Bank Wire / SWIFT</option>
+      </select>
+      <label>Wallet Address / Email / SWIFT</label>
+      <input id="pay-address" placeholder="Enter your account details">
+      <label>Amount USD (Min $10)</label>
+      <input type="number" id="pay-amount" placeholder="10.00" min="10">
+      <button class="btn btn-g" onclick="submitWithdraw()">💸 Withdraw Now</button>
+      <div id="withdraw-msg" style="font-size:13px;color:#00e676;text-align:center"></div>
+    </div>
+    <b>📜 Withdrawal History</b>
